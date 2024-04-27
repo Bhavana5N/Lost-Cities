@@ -4,8 +4,6 @@ Spyder Editor
 
 This is a temporary script file.
 """
-
-import random
 import itertools
 from collections import Counter
 from tkinter import *
@@ -16,6 +14,7 @@ import time
 import numpy as np
 import copy
 from itertools import chain
+import secrets
 
 class Card(object):
     def __init__(self, value, color):
@@ -77,7 +76,7 @@ class StandardDeck(list):
         return f"Standard deck of cards\n{len(self)} cards remaining"
 
     def shuffle(self):
-        random.shuffle(self)
+        secrets.SystemRandom().shuffle(self)
         print("\n\n--deck shuffled--")
 
     def deal(self, location, times=1):
@@ -508,7 +507,7 @@ class Agent1 ():
             for i in range(0,hands_num_sum):
                 unique_hand = False
                 while not unique_hand:
-                    temp_hand = random.choices(range(0,60), weights = prob_temp, k=1)
+                    temp_hand = secrets.SystemRandom().choices(range(0,60), weights = prob_temp, k=1)
                     if temp_hand[0] not in opponent_hands_index:
                         opponent_hands_index.append(temp_hand[0])
                         prob_temp[temp_hand[0]] = 0

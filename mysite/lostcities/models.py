@@ -1,6 +1,5 @@
 import imp
 from django.db import models
-import random
 import itertools
 from collections import Counter
 from tkinter import *
@@ -14,6 +13,7 @@ from itertools import chain
 from multiprocessing import Process
 import threading 
 import itertools
+import secrets
 
 class Card(object):
     def __init__(self, value, color):
@@ -75,7 +75,7 @@ class StandardDeck(list):
         return f"Standard deck of cards\n{len(self)} cards remaining"
 
     def shuffle(self):
-        random.shuffle(self)
+        secrets.SystemRandom().shuffle(self)
         print("\n\n--deck shuffled--")
 
     def deal(self, location, times=1):
@@ -556,7 +556,7 @@ class Agent1 ():
             for i in range(0,hands_num_sum):
                 unique_hand = False
                 while not unique_hand:
-                    temp_hand = random.choices(range(0,60), weights = prob_temp, k=1)
+                    temp_hand = secrets.SystemRandom().choices(range(0,60), weights = prob_temp, k=1)
                     if temp_hand[0] not in opponent_hands_index:
                         opponent_hands_index.append(temp_hand[0])
                         prob_temp[temp_hand[0]] = 0
@@ -602,7 +602,7 @@ class Agent1 ():
             if opponent_action_estimate == [1,opponent_action[0],opponent_action[1]]:
                 opponent_hands.pop(0)
                 if len(opponent_new_hand) == 0:
-                    new_hand_index = random.choices(range(0,60), weights = prob_temp, k=1)[0]
+                    new_hand_index = secrets.SystemRandom().choices(range(0,60), weights = prob_temp, k=1)[0]
                     value = new_hand_index % 12
                     if value > 8:
                         value = 0
