@@ -536,7 +536,7 @@ class Agent1 ():
             else: # no card on the discard pile
                 reward = -10000
         elif action[2] == 6: # drawing a card from the draw pile
-            belief_sum = sum([sum(x) for x in belief])
+            belief_sum = sum(sum(x) for x in belief)
             temp_reward = 0 # expected value of drawing a card from the draw pile
             #print("belief: ", belief)
             #       print("belief_sum: ", belief_sum)

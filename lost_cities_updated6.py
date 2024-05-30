@@ -691,7 +691,7 @@ class Agent1 ():
     
     def immediate_reward(self, game, action, belief):
         
-        belief_sum = sum([sum(x) for x in belief])
+        belief_sum = sum(sum(x) for x in belief)
         num_nonzero = 0
         for i in range(0,5):
             for j in range(0,12):
@@ -709,7 +709,7 @@ class Agent1 ():
                 else:
                     belief2[i][j] = (num_sim + 2) - belief[i][j]
         
-        belief_sum2 = sum([sum(x) for x in belief2])
+        belief_sum2 = sum(sum(x) for x in belief2)
         
         belief =  [ [j/belief_sum * num_nonzero for j in i] for i in belief]  # belief for the opponent's hands
         belief2 =  [ [j/belief_sum2 * num_nonzero for j in i] for i in belief2] # belief for the drawing pile
@@ -758,7 +758,7 @@ class Agent1 ():
             else: # no card on the discard pile
                 reward = -10000
         elif action[2] == 6: # drawing a card from the draw pile
-            belief_sum = sum([sum(x) for x in belief2])
+            belief_sum = sum(sum(x) for x in belief2)
             temp_reward = 0 # expected value of drawing a card from the draw pile
             #print("belief: ", belief)
             #       print("belief_sum: ", belief_sum)
@@ -778,7 +778,7 @@ class Agent1 ():
     
     def immediate_reward2(self, game, action, hands, player_cards, opponent_cards, belief):
         
-        belief_sum = sum([sum(x) for x in belief])
+        belief_sum = sum(sum(x) for x in belief)
         num_nonzero = 0
         for i in range(0,5):
             for j in range(0,12):
@@ -796,7 +796,7 @@ class Agent1 ():
                 else:
                     belief2[i][j] = (num_sim + 2) - belief[i][j]
         
-        belief_sum2 = sum([sum(x) for x in belief2])
+        belief_sum2 = sum(sum(x) for x in belief2)
         
         belief =  [ [j/belief_sum * num_nonzero for j in i] for i in belief]  # belief for the opponent's hands
         belief2 =  [ [j/belief_sum2 * num_nonzero for j in i] for i in belief2] # belief for the drawing pile
@@ -845,7 +845,7 @@ class Agent1 ():
             else: # no card on the discard pile
                 reward = -10000
         elif action[2] == 6: # drawing a card from the draw pile
-            belief_sum = sum([sum(x) for x in belief2])
+            belief_sum = sum(sum(x) for x in belief2)
             temp_reward = 0 # expected value of drawing a card from the draw pile
             #print("belief: ", belief)
             #       print("belief_sum: ", belief_sum)
@@ -1124,7 +1124,7 @@ class Agent1 ():
                 if belief[i][j] > 0:
                     num_nonzero += 1
         
-        belief_sum = sum([sum(x) for x in belief])
+        belief_sum = sum(sum(x) for x in belief)
         belief = [ [j*belief_sum * num_nonzero for j in i] for i in belief]   
         #print("belief[card.color]: ", belief[card.color])
         player = game.list_of_players[game.turn]

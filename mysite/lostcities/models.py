@@ -751,7 +751,7 @@ class Agent1 ():
         hands = copy.deepcopy(hands)
         game_cards = copy.deepcopy(game.cards)
         
-        belief_sum = sum([sum(x) for x in belief])
+        belief_sum = sum(sum(x) for x in belief)
         num_nonzero = 0
         for i in range(0,5):
             for j in range(0,12):
@@ -769,7 +769,7 @@ class Agent1 ():
                 else:
                     belief2[i][j] = (num_sim + 2) - belief[i][j]
         
-        belief_sum2 = sum([sum(x) for x in belief2])
+        belief_sum2 = sum(sum(x) for x in belief2)
         
         belief =  [ [j/belief_sum * num_nonzero for j in i] for i in belief]  # belief for the opponent's hands
         belief2 =  [ [j/belief_sum2 * num_nonzero for j in i] for i in belief2] # belief for the drawing pile
@@ -822,7 +822,7 @@ class Agent1 ():
             else: # no card on the discard pile
                 reward = -10000
         elif action[2] == 6: # drawing a card from the draw pile
-            belief_sum = sum([sum(x) for x in belief2])
+            belief_sum = sum(sum(x) for x in belief2)
             temp_reward = 0 # expected value of drawing a card from the draw pile
             #print("belief: ", belief)
             #       print("belief_sum: ", belief_sum)
@@ -1059,7 +1059,7 @@ class Agent1 ():
         
         
         exped_values = [x.value for x in opponent_cards[card.color]] # expedition column
-        belief_sum = sum([sum(x) for x in belief])
+        belief_sum = sum(sum(x) for x in belief)
         num_wager_hands = sum(belief[card.color][9:13]) / belief_sum * 8
         num_wager_exped = len(np.where( np.array( exped_values ) == 0 )[0]) # number of wager cards on the expedition column
         num_wager3 = 0.2 * len(np.where( np.array( belief2[card.color][9:12] ) > 0 )[0])
