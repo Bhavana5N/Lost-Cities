@@ -4,8 +4,6 @@ Spyder Editor
 
 This is a temporary script file.
 """
-
-import random
 import itertools
 from collections import Counter
 from tkinter import *
@@ -15,6 +13,7 @@ import queue
 import time
 import numpy as np
 import copy
+import secrets
 
 class Card(object):
     def __init__(self, value, color):
@@ -76,7 +75,7 @@ class StandardDeck(list):
         return f"Standard deck of cards\n{len(self)} cards remaining"
 
     def shuffle(self):
-        random.shuffle(self)
+        secrets.SystemRandom().shuffle(self)
         print("\n\n--deck shuffled--")
 
     def deal(self, location, times=1):
